@@ -15,6 +15,9 @@ This project proves it in Lean 4 with Mathlib.
 
 The three use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
+Registered in Palomar as [PALOMAR-2026-12-20-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000073)
+(commit `fb66213c`, Lean and Mathlib 4.35.0).
+
 ## The proof
 
 Let `α` generate the multiplicative group of the field with `2^p` elements, and let `f` be the linear functional to the
