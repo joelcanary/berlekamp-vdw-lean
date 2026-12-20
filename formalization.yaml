@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Berlekamp's lower bound for van der Waerden numbers"
+  description: >-
+    W(k) is the least N such that every two-colouring of {1, ..., N} has a monochromatic arithmetic progression of k
+    terms. This project proves the theorem of Berlekamp (1968) that W(p + 1) > p * 2^p for every prime p, and from it
+    the form with >= stated in Formal Conjectures (Erdős problem 138). The proof gives the colouring: the colour of j
+    is f(a^j), where a generates the multiplicative group of the field with 2^p elements and f is a linear functional
+    to the field with two elements whose first p values are 1; then the first floor(p/2) and the last ceil(p/2) terms
+    of the p * 2^p are recoloured. Since p is prime, a^d has degree p whenever a^d is not 1, so p consecutive zeros or p + 1
+    consecutive ones along a progression of difference d would make f zero. Van der Waerden's theorem, that W(k)
+    exists, is also proved, from the Hales-Jewett theorem of Mathlib, because in Lean the infimum of the empty set
+    is 0. The mathematics is classical and no mathematical priority is claimed.
+  authors:
+    - "Joel Cruz Cabrera"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joel Cruz Cabrera"
+
+sources:
+  - title: "A construction for partitions which avoid long arithmetic progressions"
+    authors:
+      - "E. R. Berlekamp"
+    id: "https://doi.org/10.4153/CMB-1968-047-7"
+    type: "paper"
+    location: "Canad. Math. Bull. 11 (1968), 409-414. Theorem 2, with the proofs of Theorems 1 and 2."
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Berlekamp's W(2, t) is the W(t + 1) of this project: his t + 1 is the number of terms. The colouring is his,
+      written with a functional instead of a basis and with the integers shifted to start at 0. His proof of
+      Theorem 2 is written for odd primes; here p = 2 is included. Theorem 1, for prime-power numbers of colours, is
+      not formalized.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/138.lean"
+    relationship: "builds-on"
+    note: >-
+      Supplies the definitions and the statements Erdos138.erdos_138.variants.prime and
+      Erdos138.monoAP_guarantee_set_nonempty, marked there as research solved and left without a proof.
+  - id: "https://github.com/synsis/CanonLeanBridge"
+    relationship: "independent"
+    note: >-
+      An earlier Lean proof of Erdos138.monoAP_guarantee_set_nonempty, derived from a finitary form of Szemerédi's
+      theorem (December 2026). It does not contain Berlekamp's bound.
+  - id: "https://github.com/openai/math"
+    relationship: "independent"
+    note: >-
+      lean/OAI/Combinatorics/ProgressionColoring proves a lower bound for van der Waerden numbers that is
+      asymptotically much stronger than Berlekamp's, for all sufficiently large k. Berlekamp's bound holds for every
+      prime, with explicit constants.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D10"
+    - "11B25"
+    - "68V20"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+  notes: >-
+    Claude Code searched Formal Conjectures for statements without a proof, proposed this one, worked out the proof,
+    compared it afterwards with Berlekamp's paper, wrote all of the Lean code outside the definitions copied from
+    Formal Conjectures, drafted these metadata and ran the searches for earlier formalizations. The human author
+    directed the work and is responsible for the submission.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No separate human review of the Lean code has been made before submission. Mechanical checks: a build without
+    warnings other than the placeholders of Challenge.lean; the axioms of the three results are propext,
+    Classical.choice and Quot.sound; the statements and definitions, printed with pp.all, are identical in Challenge
+    and Solution. A separate program built the colouring for p = 2, 3, 5 and 7 and found no monochromatic progression
+    of p + 1 terms.
+
+status:
+  scope: >-
+    Berlekamp's Theorem 2 for every prime p, and van der Waerden's theorem for every number of colours and every
+    length. The only sorries are the statement placeholders in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - description: "Berlekamp's theorem: W(p + 1) > p * 2^p for every prime p."
+      declaration: "Erdos138.mul_two_pow_lt_W"
+      file: "BerlekampVdW/VanDerWaerden.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Berlekamp's bound as stated in Formal Conjectures, with >=."
+      declaration: "Erdos138.erdos_138.variants.prime"
+      file: "BerlekampVdW/VanDerWaerden.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Van der Waerden's theorem, as stated in Formal Conjectures."
+      declaration: "Erdos138.monoAP_guarantee_set_nonempty"
+      file: "BerlekampVdW/VanDerWaerden.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  notes: >-
+    W is defined as an infimum of natural numbers. The infimum of the empty set is 0 in Lean, so the lower bound
+    needs van der Waerden's theorem, which is proved here and not assumed. A progression of k terms has k distinct
+    terms, by the cardinality condition in Set.IsAPOfLengthWith, so its difference is not zero when k is at least 2.
+
+alignment:
+  namespaces:
+    - "Erdos138"
+  statements:
+    - source: "Berlekamp 1968, Theorem 2"
+      lean: "Erdos138.mul_two_pow_lt_W"
+      module: "Solution"
+      status: "proved"
+    - source: "Formal Conjectures, Erdos138.erdos_138.variants.prime"
+      lean: "Erdos138.erdos_138.variants.prime"
+      module: "Solution"
+      status: "proved"
+    - source: "Formal Conjectures, Erdos138.monoAP_guarantee_set_nonempty"
+      lean: "Erdos138.monoAP_guarantee_set_nonempty"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4, Mathlib and Formal Conjectures.

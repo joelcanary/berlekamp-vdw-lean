@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos138.monoAP_guarantee_set_nonempty",
+    "Erdos138.mul_two_pow_lt_W",
+    "Erdos138.erdos_138.variants.prime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
